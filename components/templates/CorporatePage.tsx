@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, Download } from "lucide-react";
 import { getIcon } from "@/lib/content/icons";
 import type { LinkAction, SolutionPageContent } from "@/lib/content/types";
 import CtaBand from "@/components/sections/CtaBand";
+import GetByEmail from "@/components/forms/GetByEmail";
 import GroupCompanies from "@/components/sections/GroupCompanies";
 import LeadershipTeam from "@/components/sections/LeadershipTeam";
 import InnerHeroImage from "@/components/sections/InnerHeroImage";
@@ -32,10 +33,10 @@ function Action({ action, variant }: { action: LinkAction; variant: "green" | "o
 
   if (action.external) {
     return (
-      <a href={action.href} target="_blank" rel="noopener noreferrer" className={className}>
-        {action.label}
+      <GetByEmail file={action.href} className={className}>
+        Get it on your email
         {glyph}
-      </a>
+      </GetByEmail>
     );
   }
   return (
@@ -186,19 +187,18 @@ export default function CorporatePage({ content }: { content: SolutionPageConten
             <ul className={styles.downloadGrid}>
               {content.downloads.items.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.downloadCard}
+                  <GetByEmail
+                    file={item.href}
+                    title={item.title}
+                    className={`${styles.downloadCard} w-full text-left`}
                   >
                     <span className={styles.downloadFormat}>{item.format}</span>
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>
                     <span className={styles.downloadAction}>
-                      Download <Download aria-hidden className="h-4 w-4" />
+                      Get it on your email <Download aria-hidden className="h-4 w-4" />
                     </span>
-                  </a>
+                  </GetByEmail>
                 </li>
               ))}
             </ul>

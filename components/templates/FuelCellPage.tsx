@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Check, Download } from "lucide-react";
 import { getIcon } from "@/lib/content/icons";
 import CtaBand from "@/components/sections/CtaBand";
+import GetByEmail from "@/components/forms/GetByEmail";
 import InnerHeroImage from "@/components/sections/InnerHeroImage";
 import { fuelCell as c } from "@/content/fuel-cell";
 
@@ -61,10 +62,10 @@ export function Cta({
   } w-fit`;
   const glyph = external ? <Download aria-hidden className="h-4 w-4" /> : <ArrowRight aria-hidden className="h-4 w-4" />;
   return external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-      {children}
+    <GetByEmail file={href} className={cls}>
+      Get it on your email
       {glyph}
-    </a>
+    </GetByEmail>
   ) : (
     <Link href={href} className={cls}>
       {children}
@@ -407,14 +408,13 @@ export default function FuelCellPage() {
             {c.downloads.items.map((item) => (
               <li key={item.title}>
                 {item.external ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex h-full flex-col gap-3 rounded-lg border border-hairline bg-surface p-6 ${cardHover}`}
+                  <GetByEmail
+                    file={item.href}
+                    title={item.title}
+                    className={`flex h-full w-full flex-col gap-3 rounded-lg border border-hairline bg-surface p-6 text-left ${cardHover}`}
                   >
-                    <DownloadCard item={item} />
-                  </a>
+                    <DownloadCard item={{ ...item, label: "Get it on your email" }} />
+                  </GetByEmail>
                 ) : (
                   <Link
                     href={item.href}
