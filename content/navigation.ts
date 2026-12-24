@@ -6,6 +6,7 @@ import {
   Droplets,
   Factory,
   FileText,
+  Filter,
   Flame,
   FlaskConical,
   Globe2,
@@ -65,43 +66,14 @@ export interface NavItem {
 export const navigation: NavItem[] = [
   {
     key: "solutions",
-    label: "Solutions",
+    label: "Our Solutions",
     blurb: "Mesh and components for hydrogen and industry.",
     groups: [
       {
-        title: "Solutions",
+        title: "By product",
         links: [
           {
-            label: "Electrolyser Solutions",
-            href: "/electrolyser-solutions",
-            tagline: "Mesh for green hydrogen",
-            spec: "Ni 201/202 · titanium · stainless · alkaline + PEM",
-            description: "Mesh materials and precision components for green hydrogen production.",
-            icon: Droplets,
-          },
-          {
-            label: "Fuel Cell Solutions",
-            href: "/fuel-cell-solutions",
-            tagline: "AFC · SOFC · PEM components",
-            spec: "AFC · SOFC · PEM · gas diffusion and electrode support",
-            description: "Gas diffusion, current collection and electrode support for AFC, SOFC and PEM.",
-            icon: Zap,
-          },
-        ],
-      },
-      {
-        title: "Mesh products",
-        links: [
-          {
-            label: "Precision Mesh Solutions",
-            href: "/precision-mesh-solutions",
-            tagline: "Woven and knitted, to drawing",
-            spec: "14 catalogued alloys · woven and knitted · cut to drawing",
-            description: "Woven and knitted mesh engineered around your application.",
-            icon: Grid3x3,
-          },
-          {
-            label: "Woven Mesh Solutions",
+            label: "Electrode Solutions",
             href: "/woven-mesh-solutions",
             tagline: "Controlled-aperture mesh",
             spec: "Controlled aperture · 304 to 904L · Hastelloy C-22",
@@ -109,12 +81,41 @@ export const navigation: NavItem[] = [
             icon: Layers,
           },
           {
-            label: "Knitted Mesh Solutions",
+            label: "Elastic Element",
             href: "/knitted-mesh-solutions",
             tagline: "Stacks, GDLs, elastic elements",
             spec: "Wire 0.05–0.30 mm · large single-piece diameters",
             description: "Single, double and multi-end knits for stacks, GDLs and elastic elements.",
             icon: Network,
+          },
+        ],
+      },
+      {
+        title: "Applications",
+        links: [
+          {
+            label: "Electrolyser Component Solutions",
+            href: "/electrolyser-solutions",
+            tagline: "Mesh for green hydrogen",
+            spec: "Ni 201/202 · titanium · stainless · alkaline",
+            description: "Mesh materials and precision components for green hydrogen production.",
+            icon: Droplets,
+          },
+          {
+            label: "Fuel Cell Component Solutions",
+            href: "/fuel-cell-solutions",
+            tagline: "AFC · SOFC · PEM components",
+            spec: "AFC · SOFC · PEM · gas diffusion and electrode support",
+            description: "Gas diffusion, current collection and electrode support for AFC, SOFC and PEM.",
+            icon: Zap,
+          },
+          {
+            label: "Filter Solutions",
+            href: "/industrial-filtration",
+            tagline: "Mesh to finished filter media",
+            spec: "Woven mesh to finished filter media, made in-house",
+            description: "Industrial filtration media and components, from mesh to finished filter.",
+            icon: Filter,
           },
         ],
       },
