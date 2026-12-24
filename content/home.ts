@@ -18,34 +18,58 @@ export interface DuoCard {
   image: string;
 }
 
-export const solutionsDuo: DuoCard[] = [
+/**
+ * Lead section, first after the hero: the two product families.
+ * No spec values on these cards.
+ */
+export const leadCards: DuoCard[] = [
   {
-    eyebrow: "Alkaline & PEM",
-    title: "Electrolyser Solutions",
-    text: "Precision woven and knitted mesh for alkaline and PEM electrolyser stacks.",
+    eyebrow: "Electrodes",
+    title: "Electrodes",
+    text: "Precision woven mesh for alkaline and AEM electrolyser stacks.",
+    points: [],
+    href: "/woven-mesh-solutions",
+    cta: "Explore electrode solutions",
+    image: "/bvk-assets/woven-mesh/woven-roll.webp",
+  },
+  {
+    eyebrow: "Knitted Mesh",
+    title: "Knitted Mesh",
+    text: "Knitted mesh as elastic elements and GDL, formed from interlocking loops.",
+    points: [],
+    href: "/knitted-mesh-solutions",
+    cta: "Explore elastic elements",
+    image: "/bvk-assets/knitted-mesh/02_Knitted_Wire_Mesh_Industrial_Closeup.webp",
+  },
+];
+
+/**
+ * Applications section. Fuel Cell Component Solutions is left out until the
+ * Product Manager confirms its scope.
+ */
+export const applicationCards: DuoCard[] = [
+  {
+    eyebrow: "Electrolysers",
+    title: "Electrolyser Component Solutions",
+    text: "Precision woven and knitted mesh for alkaline and AEM electrolyser stacks.",
     points: [
-      { text: "Catalyst support and electrode substrates", icon: "layers" },
-      { text: "Gas diffusion and porous transport layers (GDL / PTL)", icon: "wind" },
+      { text: "Electrode substrates and catalyst support", icon: "layers" },
+      { text: "MEAs and GDLs", icon: "wind" },
       { text: "Current collection and distribution", icon: "zap" },
-      { text: "Nickel elastic elements and separators", icon: "atom" },
+      { text: "Metal elastic elements and separators", icon: "atom" },
     ],
     href: "/electrolyser-solutions",
     cta: "Explore electrolysers",
     image: "/bvk-assets/02-electrolyser-solutions.webp",
   },
   {
-    eyebrow: "AFC · SOFC · PEM",
-    title: "Fuel Cell Solutions",
-    text: "Woven and knitted mesh for gas diffusion, current collection and electrode support in AFC, SOFC and PEM stacks.",
-    points: [
-      { text: "Gas diffusion layers (GDL)", icon: "layers" },
-      { text: "Current collection and distribution", icon: "network" },
-      { text: "Electrode supports", icon: "shield" },
-      { text: "Resistance to deformation under stack load", icon: "settings" },
-    ],
-    href: "/fuel-cell-solutions",
-    cta: "Explore fuel cells",
-    image: "/bvk-assets/03-fuel-cell-solutions.webp",
+    eyebrow: "Filters",
+    title: "Filter Solutions",
+    text: "Filters for hydrogen purification.",
+    points: [],
+    href: "/industrial-filtration",
+    cta: "Explore filter solutions",
+    image: "/bvk-assets/filtration/metal-mesh-filter-element-flanged-housing.webp",
   },
 ];
 
