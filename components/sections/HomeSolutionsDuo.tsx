@@ -1,34 +1,40 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { solutionsDuo } from "@/content/home";
+import type { ReactNode } from "react";
+import type { DuoCard } from "@/content/home";
 import { getIcon } from "@/lib/content/icons";
 import SectionHeading from "./SectionHeading";
 
+interface HomeSolutionsDuoProps {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description?: string;
+  action?: ReactNode;
+  cards: DuoCard[];
+}
+
 /**
- * Electrolyser and fuel cell, side by side — the two journeys the site exists
- * to open. The two cards sit in one row; in each, the copy is on a white left
- * half that fades into the picture. On small screens the copy moves under the
- * picture instead.
+ * Two cards in one row; in each, the copy is on a white half that fades into
+ * the picture. On small screens the copy moves under the picture instead.
+ * Used for the lead section (Electrodes and Knitted Mesh) and the
+ * Applications section on the home page.
  */
-export default function HomeSolutionsDuo() {
+export default function HomeSolutionsDuo({ id, eyebrow, title, description, action, cards }: HomeSolutionsDuoProps) {
   return (
-    <section id="solutions" className="section scroll-mt-24 bg-surface-raised">
+    <section id={id} className="section scroll-mt-24 bg-surface-raised">
       <div className="shell">
         <SectionHeading
           tone="light"
-          eyebrow="Solutions"
-          title="Built around the stack, not a catalogue"
-          description="Every enquiry starts with cell chemistry, target porosity and the geometry you need to fill. We answer with a material recommendation and a mesh design proposal."
-          action={
-            <Link href="/contact" className="btn btn-outline-dark">
-              Start a technical enquiry
-            </Link>
-          }
+          eyebrow={eyebrow}
+          title={title}
+          description={description}
+          action={action}
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {solutionsDuo.map((card) => (
+          {cards.map((card) => (
             <article
               key={card.title}
               className="group flex flex-col overflow-hidden rounded-lg border border-hairline bg-surface transition-colors duration-300 hover:border-brand-deep/40"
@@ -50,6 +56,7 @@ export default function HomeSolutionsDuo() {
                 </h3>
                 <p className="pt-2 text-sm leading-relaxed text-grey">{card.text}</p>
 
+                {card.points.length > 0 && (
                 <ul className="mt-5 divide-y divide-hairline">
                   {card.points.map((point) => {
                     const Icon = getIcon(point.icon);
@@ -63,6 +70,7 @@ export default function HomeSolutionsDuo() {
                     );
                   })}
                 </ul>
+                )}
 
                 <Link href={card.href} className="btn btn-green mt-6 w-fit whitespace-nowrap">
                   {card.cta}
