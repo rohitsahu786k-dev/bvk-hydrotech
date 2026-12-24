@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Download } from "lucide-react";
 import { getIcon } from "@/lib/content/icons";
 import type { LinkAction, SolutionPageContent } from "@/lib/content/types";
 import CtaBand from "@/components/sections/CtaBand";
+import GetByEmail from "@/components/forms/GetByEmail";
 import LabelledImage from "@/components/ui/LabelledImage";
 import styles from "./SolutionPage.module.css";
 
@@ -38,9 +39,9 @@ function Action({ action, variant }: { action: LinkAction; variant: "solid" | "o
 
   if (action.external) {
     return (
-      <a href={action.href} target="_blank" rel="noopener noreferrer" className={className}>
-        {action.label} {glyph}
-      </a>
+      <GetByEmail file={action.href} className={className}>
+        Get it on your email {glyph}
+      </GetByEmail>
     );
   }
 
