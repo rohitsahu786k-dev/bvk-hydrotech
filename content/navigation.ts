@@ -104,9 +104,9 @@ export const navigation: NavItem[] = [
           {
             label: "Fuel Cell Component Solutions",
             href: "/fuel-cell-solutions",
-            tagline: "AFC · SOFC · PEM components",
-            spec: "AFC · SOFC · PEM · gas diffusion and electrode support",
-            description: "Gas diffusion, current collection and electrode support for AFC, SOFC and PEM.",
+            tagline: "AFC · SOFC components",
+            spec: "AFC · SOFC · gas diffusion and electrode support",
+            description: "Gas diffusion, current collection and electrode support for AFC and SOFC.",
             icon: Zap,
           },
           {
