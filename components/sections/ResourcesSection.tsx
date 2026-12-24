@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Download, FileText } from "lucide-react";
 import type { DownloadItem } from "@/lib/wordpress/home";
+import GetByEmail from "@/components/forms/GetByEmail";
 import SectionHeading from "./SectionHeading";
 
 const TYPE_LABEL: Record<string, string> = {
@@ -39,18 +40,10 @@ export default function ResourcesSection({ downloads }: { downloads: DownloadIte
         <ul className="mt-14 grid gap-6 lg:grid-cols-3">
           {downloads.map((item) => {
             const label = TYPE_LABEL[item.type ?? "other"] ?? "Document";
-            const href = item.fileUrl ?? `/resources`;
-            const external = Boolean(item.fileUrl);
 
             return (
               <li key={item.slug}>
-                <a
-                  href={href}
-                  {...(external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="card-light group flex h-full flex-col overflow-hidden"
-                >
+                <div className="card-light group flex h-full flex-col overflow-hidden">
                   {item.image?.sourceUrl && (
                     <div className="relative aspect-16/9 w-full overflow-hidden bg-surface-raised">
                       <Image
@@ -77,12 +70,25 @@ export default function ResourcesSection({ downloads }: { downloads: DownloadIte
                       <p className="mt-2.5 text-sm leading-relaxed text-grey">{item.description}</p>
                     )}
 
-                    <span className="mt-auto flex items-center gap-2 pt-7 text-[0.8125rem] font-semibold text-brand-deep">
-                      <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                      Download PDF
-                    </span>
+                    {item.fileUrl ? (
+                      <GetByEmail
+                        file={item.fileUrl}
+                        title={item.title}
+                        className="mt-auto flex w-fit items-center gap-2 pt-7 text-[0.8125rem] font-semibold text-brand-deep"
+                      >
+                        <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                        Get it on your email
+                      </GetByEmail>
+                    ) : (
+                      <Link
+                        href="/resources"
+                        className="mt-auto flex w-fit items-center gap-2 pt-7 text-[0.8125rem] font-semibold text-brand-deep"
+                      >
+                        See all resources
+                      </Link>
+                    )}
                   </div>
-                </a>
+                </div>
               </li>
             );
           })}
