@@ -15,6 +15,9 @@ import { SITE_EMAIL, wordpressOrigin } from "@/lib/site";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** The leads plugin requires these fields; this form only asks for an email. */
+const NOT_ASKED = "Not provided";
+
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
 const hits = new Map<string, number[]>();
@@ -120,10 +123,10 @@ export async function POST(request: Request) {
 
   await storeLead({
     type: "download",
-    name: "",
-    company: "",
+    name: NOT_ASKED,
+    company: NOT_ASKED,
     email,
-    phone: "",
+    phone: NOT_ASKED,
     documentTitle: title,
     documentUrl: file,
     pageUrl: page,
