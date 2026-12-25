@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { getCaseStudies } from "@/lib/wordpress/case-studies";
 import MotionObserver from "@/components/ui/MotionObserver";
 import PopupManager from "@/components/popups/PopupManager";
 import { getChrome } from "@/lib/wordpress/home";
@@ -85,11 +86,13 @@ export default async function RootLayout({
 }) {
   // Navigation and contact details are authored in WordPress, so the chrome is
   // fetched once here rather than in every route.
-  const [{ menus, settings }, popups, announcement] = await Promise.all([
+  const [{ menus, settings }, popups, announcement, caseStudies] = await Promise.all([
     getChrome(),
     getPopups(),
     getAnnouncement(),
+    getCaseStudies(),
   ]);
+  const hasCaseStudies = caseStudies.length > 0;
 
   return (
     <html lang="en-IN">
@@ -131,9 +134,9 @@ export default async function RootLayout({
 
         <div aria-hidden className="scroll-progress" />
         {announcement && <AnnouncementBar data={announcement} />}
-        <Header />
+        <Header hasCaseStudies={hasCaseStudies} whatsapp={settings.whatsapp} />
         <main id="main-content">{children}</main>
-        <Footer menus={menus} settings={settings} />
+        <Footer menus={menus} settings={settings} hasCaseStudies={hasCaseStudies} />
         <MotionObserver />
         <PopupManager popups={popups} />
 

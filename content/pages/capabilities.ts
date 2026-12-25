@@ -441,7 +441,7 @@ export const processTreatments: SolutionPageContent = {
     },
     {
       image: { src: img.knittedMacro, alt: "Illustration: Knitted mesh detail" },
-      title: "Knitted Mesh Solutions",
+      title: "Elastic Element",
       href: "/knitted-mesh-solutions",
     },
   ],
@@ -705,7 +705,7 @@ export const rdCfdPrototyping: SolutionPageContent = {
     },
     {
       image: { src: img.electrolyserSplash, alt: "Illustration: Electrolyser stack" },
-      title: "Electrolyser Solutions",
+      title: "Electrolyser Component Solutions",
       href: "/electrolyser-solutions",
     },
   ],

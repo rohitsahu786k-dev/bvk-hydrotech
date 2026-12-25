@@ -100,7 +100,7 @@ export default function AnnouncementBar({ data }: { data: Announcement }) {
   };
 
   return (
-    <div ref={ref} role="region" aria-label="Announcements"
+    <div ref={ref} data-announcement-bar role="region" aria-label="Announcements"
       className={`relative z-[60] ${styles.bar} ${TONE[data.style]}`}>
       <div className={styles.strip} onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.scrollLeft = 0;

@@ -17,7 +17,10 @@ const nextConfig = {
     }];
   },
   async redirects() {
-    return [{ source: "/industrial-filtration", destination: "/filter-solutions", permanent: true }];
+    return [
+      { source: "/industrial-filtration", destination: "/filter-solutions", permanent: true },
+      { source: "/catalyst-coated-electrodes", destination: "/coated-electrodes", permanent: true },
+    ];
   },
   // Media is served from this site's own /media path; see lib/media.ts.
   async rewrites() {

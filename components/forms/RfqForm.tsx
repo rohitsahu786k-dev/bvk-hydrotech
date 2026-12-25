@@ -24,7 +24,7 @@ const APPLICATIONS = [
 const PRODUCTS = [
   "Woven Mesh",
   "Knitted Mesh",
-  "Catalytic Mesh",
+  "Coated Electrodes",
   "Filter Component",
   "Custom Mesh Component",
   "Not sure — recommend",

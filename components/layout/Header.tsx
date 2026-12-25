@@ -5,26 +5,29 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { navCredentials, navStandards, navigation, type NavItem } from "@/content/navigation";
+import { navCredentials, navStandards, visibleNavigation, type NavItem } from "@/content/navigation";
+import { formatWhatsAppLink } from "@/lib/utils";
 
 /**
  * The one header for the whole site.
  *
- * Over a dark hero it starts transparent (white wordmark and links on a soft
- * top shadow) and fades to the white surface as soon as the page scrolls. Over
- * a light page, or with a menu open, it stays on white: the brand guidelines
- * only permit the coloured wordmark on white or very light grounds.
+ * Always on a white surface with the coloured wordmark.
  */
 
-const LOGO = "/bvk-assets/bvk-hydrotech-logo-line.png";
-const LOGO_WHITE = "/bvk-assets/bvk-hydrotech-logo-line-white.png";
-const DARK_HERO = ".on-ink, [data-header='dark']";
+const LOGO = "/bvk-assets/bvk-hydrotech-logo.png";
 const HOVER_CLOSE_MS = 140;
+/** Used when no WhatsApp number is set in WordPress. */
+const WHATSAPP_FALLBACK = "+91 141 7105151";
 
-export default function Header() {
+interface HeaderProps {
+  hasCaseStudies?: boolean;
+  whatsapp?: string | null;
+}
+
+export default function Header({ hasCaseStudies = false, whatsapp }: HeaderProps) {
+  const expertHref = formatWhatsAppLink(whatsapp || WHATSAPP_FALLBACK);
+  const navigation = visibleNavigation(hasCaseStudies);
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [overDark, setOverDark] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
 
@@ -46,36 +49,6 @@ export default function Header() {
     cancelClose();
     closeTimer.current = setTimeout(() => setOpenKey(null), HOVER_CLOSE_MS);
   };
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    const raf = requestAnimationFrame(onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
-  // Is the page's first block under the header a dark hero? Checked at the top
-  // of every page, once things have laid out, and again on resize.
-  useEffect(() => {
-    const check = () => {
-      const header = document.querySelector("header");
-      const hit = document
-        .elementsFromPoint(window.innerWidth / 2, 110)
-        .find((el) => !header?.contains(el) && el !== document.documentElement && el !== document.body);
-      setOverDark(Boolean(hit?.closest(DARK_HERO)));
-    };
-    const raf = requestAnimationFrame(check);
-    const timer = setTimeout(check, 400);
-    window.addEventListener("resize", check);
-    return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(timer);
-      window.removeEventListener("resize", check);
-    };
-  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -106,17 +79,10 @@ export default function Header() {
     setMobileSection(null);
   };
 
-  const solid = scrolled || Boolean(openItem) || mobileOpen || !overDark;
-  const linkTone = solid ? "text-black hover:text-brand-deep" : "text-white hover:text-white/80";
-
   return (
     <header
       style={{ top: "var(--announce-offset, 0px)" }}
-      className={`fixed inset-x-0 z-50 border-b transition-[box-shadow,border-color] duration-500 ${
-        solid
-          ? "border-hairline shadow-[0_8px_24px_-18px_rgb(0_0_0/0.35)]"
-          : "border-transparent shadow-none"
-      }`}
+      className="fixed inset-x-0 z-50 border-b border-hairline bg-surface shadow-[0_8px_24px_-18px_rgb(0_0_0/0.35)]"
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           setOpenKey(null);
@@ -124,20 +90,6 @@ export default function Header() {
         }
       }}
     >
-      {/* White surface, faded in on scroll. */}
-      <div
-        aria-hidden
-        className={`pointer-events-none absolute inset-0 bg-surface transition-opacity duration-500 ${
-          solid ? "opacity-100" : "opacity-0"
-        }`}
-      />
-      {/* Soft shadow from the top edge so white text reads over any picture. */}
-      <div
-        aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 via-black/25 to-transparent transition-opacity duration-500 ${
-          solid ? "opacity-0" : "opacity-100"
-        }`}
-      />
       <div ref={wrapRef} className="relative" onPointerLeave={(e) => e.pointerType === "mouse" && scheduleClose()}>
         <div className="shell flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
           <Link
@@ -153,25 +105,14 @@ export default function Header() {
               }
             }}
           >
-            <span className="relative block">
-              <Image
-                src={LOGO}
-                alt="BVK Hydrotech, a BVK Group company"
-                width={577}
-                height={285}
-                priority
-                className={`h-11 w-auto transition-opacity duration-500 lg:h-12 ${solid ? "opacity-100" : "opacity-0"}`}
-              />
-              <Image
-                src={LOGO_WHITE}
-                alt=""
-                width={577}
-                height={285}
-                priority
-                aria-hidden
-                className={`absolute inset-0 h-11 w-auto transition-opacity duration-500 lg:h-12 ${solid ? "opacity-0" : "opacity-100"}`}
-              />
-            </span>
+            <Image
+              src={LOGO}
+              alt="BVK Hydrotech, a BVK Group company"
+              width={517}
+              height={285}
+              priority
+              className="h-11 w-auto lg:h-12"
+            />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
@@ -194,7 +135,7 @@ export default function Header() {
                     aria-controls={`mega-${item.key}`}
                     onClick={() => setOpenKey(open ? null : item.key)}
                     className={`group relative inline-flex items-center gap-1.5 rounded-sm px-3.5 py-2.5 text-[0.9375rem] font-semibold transition-colors ${
-                      open || active ? (solid ? "text-brand-deep" : "text-white") : linkTone
+                      open || active ? "text-brand-deep" : "text-black hover:text-brand-deep"
                     }`}
                   >
                     {item.label}
@@ -216,7 +157,7 @@ export default function Header() {
               href="/contact"
               aria-current={pathname === "/contact" ? "page" : undefined}
               className={`rounded-sm px-3.5 py-2.5 text-[0.9375rem] font-semibold transition-colors ${
-                pathname === "/contact" ? (solid ? "text-brand-deep" : "text-white") : linkTone
+                pathname === "/contact" ? "text-brand-deep" : "text-black hover:text-brand-deep"
               }`}
             >
               Contact
@@ -224,10 +165,16 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link href="/contact" className="btn btn-green hidden !px-5 !py-3 sm:inline-flex">
+            <a
+              href={expertHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-green hidden !px-5 !py-3 sm:inline-flex"
+            >
               Talk to Expert
+              <span className="sr-only">on WhatsApp (opens in a new tab)</span>
               <ArrowUpRight aria-hidden className="h-4 w-4" />
-            </Link>
+            </a>
 
             <button
               type="button"
@@ -235,11 +182,7 @@ export default function Header() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className={`flex h-11 w-11 items-center justify-center rounded-md border transition xl:hidden ${
-                solid
-                  ? "border-hairline text-black hover:border-brand-deep hover:text-brand-deep"
-                  : "border-white/50 text-white hover:border-white"
-              }`}
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-hairline text-black transition hover:border-brand-deep hover:text-brand-deep xl:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -266,11 +209,15 @@ export default function Header() {
                     <div className="p-6">
                       <div className="mb-4 flex items-start justify-between gap-8">
                         <div>
-                          <p className="font-display text-lg leading-tight text-ink">{openItem.label}</p>
+                          {/* Skipped when a column below already carries the same name. */}
+                          {!openItem.groups.some((group) => group.title === openItem.label) && (
+                            <p className="font-display text-lg leading-tight text-ink">{openItem.label}</p>
+                          )}
                         </div>
                         <span aria-hidden className="mt-2 hidden h-1 w-14 rounded-full bg-brand 2xl:block" />
                       </div>
 
+                      <div className={openItem.logo ? "grid grid-cols-[minmax(0,1fr)_12rem] items-center gap-8" : undefined}>
                       <div
                         className="grid gap-x-6 gap-y-1"
                         style={{
@@ -286,7 +233,9 @@ export default function Header() {
                             )}
                             <ul
                               className={
-                                openItem.groups.length === 1 ? "grid grid-cols-3 gap-x-6 gap-y-1" : "space-y-1"
+                                openItem.groups.length === 1
+                                  ? `grid gap-x-6 gap-y-1 ${openItem.logo ? "grid-cols-2" : "grid-cols-3"}`
+                                  : "space-y-1"
                               }
                             >
                               {group.links.map((link) => {
@@ -297,7 +246,7 @@ export default function Header() {
                                     <Link
                                       href={link.href}
                                       aria-current={current ? "page" : undefined}
-                                      className={`group flex items-start gap-2.5 rounded-lg p-2 transition-colors ${
+                                      className={`group flex ${group.hideTaglines ? "items-center" : "items-start"} gap-2.5 rounded-lg p-2 transition-colors ${
                                         current ? "bg-brand-wash" : "hover:bg-brand-wash/60 focus-visible:bg-brand-wash/60"
                                       }`}
                                     >
@@ -323,9 +272,11 @@ export default function Header() {
                                             className="h-3 w-3 shrink-0 -translate-x-1 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                                           />
                                         </span>
-                                        <span className="mt-0.5 block text-[0.6875rem] leading-snug text-grey">
-                                          {link.tagline}
-                                        </span>
+                                        {!group.hideTaglines && (
+                                          <span className="mt-0.5 block text-[0.6875rem] leading-snug text-grey">
+                                            {link.tagline}
+                                          </span>
+                                        )}
                                       </span>
                                     </Link>
                                   </li>
@@ -334,6 +285,18 @@ export default function Header() {
                             </ul>
                           </div>
                         ))}
+                      </div>
+                      {openItem.logo && (
+                        <div className="flex h-full items-center justify-center border-l border-hairline pl-8">
+                          <Image
+                            src={openItem.logo.src}
+                            alt={openItem.logo.alt}
+                            width={openItem.logo.width}
+                            height={openItem.logo.height}
+                            className="h-auto w-36"
+                          />
+                        </div>
+                      )}
                       </div>
                     </div>
 
@@ -416,6 +379,15 @@ export default function Header() {
                   />
                 </button>
                 <div id={`mobile-${item.key}`} hidden={!open} className="pb-4">
+                  {item.logo && (
+                    <Image
+                      src={item.logo.src}
+                      alt={item.logo.alt}
+                      width={item.logo.width}
+                      height={item.logo.height}
+                      className="mx-1 mb-2 h-9 w-auto"
+                    />
+                  )}
                   {item.groups.map((group) => (
                     <div key={group.title} className="mt-1">
                       {item.groups.length > 1 && (
@@ -431,7 +403,7 @@ export default function Header() {
                               <Link
                                 href={link.href}
                                 onClick={closeMobile}
-                                className="group flex items-start gap-3 rounded-md px-1 py-2.5"
+                                className={`group flex ${group.hideTaglines ? "items-center" : "items-start"} gap-3 rounded-md px-1 py-2.5`}
                               >
                                 <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand-deep">
                                   <Icon aria-hidden className="h-4 w-4" />
@@ -440,9 +412,11 @@ export default function Header() {
                                   <span className="block text-[0.9375rem] font-medium text-black group-hover:text-brand-deep">
                                     {link.label}
                                   </span>
-                                  <span className="mt-0.5 block text-xs leading-snug text-grey">
-                                    {link.spec}
-                                  </span>
+                                  {!group.hideTaglines && (
+                                    <span className="mt-0.5 block text-xs leading-snug text-grey">
+                                      {link.tagline}
+                                    </span>
+                                  )}
                                 </span>
                               </Link>
                             </li>
@@ -462,10 +436,17 @@ export default function Header() {
           >
             Contact
           </Link>
-          <Link href="/contact" onClick={closeMobile} className="btn btn-green mt-6">
+          <a
+            href={expertHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMobile}
+            className="btn btn-green mt-6"
+          >
             Talk to Expert
+            <span className="sr-only">on WhatsApp (opens in a new tab)</span>
             <ArrowUpRight aria-hidden className="h-4 w-4" />
-          </Link>
+          </a>
         </nav>
       </div>
     </header>

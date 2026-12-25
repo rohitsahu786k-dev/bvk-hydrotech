@@ -228,7 +228,7 @@ export const industrialFiltration: SolutionPageContent = {
   tiles: [
     {
       image: { src: img.wovenMeshSurface, alt: "Woven mesh surface" },
-      title: "Woven Mesh Solutions",
+      title: "Electrode Solutions",
       href: "/woven-mesh-solutions",
     },
     {
@@ -517,17 +517,17 @@ export const energyCleanTech: SolutionPageContent = {
   tiles: [
     {
       image: { src: img.electrolyserSplash, alt: "Illustration: Electrolyser stack" },
-      title: "Electrolyser Solutions",
+      title: "Electrolyser Component Solutions",
       href: "/electrolyser-solutions",
     },
     {
       image: { src: img.fuelCellMesh, alt: "Fuel cell mesh components" },
-      title: "Fuel Cell Solutions",
+      title: "Fuel Cell Component Solutions",
       href: "/fuel-cell-solutions",
     },
     {
       image: { src: img.knittedMacro, alt: "Illustration: Knitted mesh detail" },
-      title: "Knitted Mesh Solutions",
+      title: "Elastic Element",
       href: "/knitted-mesh-solutions",
     },
   ],
@@ -747,7 +747,7 @@ export const industriesApplications: SolutionPageContent = {
   tiles: [
     {
       image: { src: img.filterElementCutaway, alt: "Filter element cutaway" },
-      title: "Industrial Filtration",
+      title: "Filter Solutions",
       href: "/filter-solutions",
     },
     {

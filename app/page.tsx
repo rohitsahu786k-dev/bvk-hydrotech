@@ -23,7 +23,7 @@ import { faqs as faqPageContent } from "@/content/pages/knowledge";
 import { sustainabilityBand } from "@/content/shared";
 
 const HYDROTECH_ABOUT = {
-  title: "Precision mesh engineered for hydrogen and industrial applications",
+  title: "Precision mesh engineered for industrial applications",
   content:
     "BVK Hydrotech India Pvt. Ltd. designs and manufactures precision woven and knitted metal mesh, electrode substrates and finished mesh components for electrolysers, fuel cells, hydrogen purification and industrial filtration.\n\nOur application-led approach brings material selection, mesh engineering, manufacturing, treatment and inspection together around the customer’s operating duty and drawing.",
   image: null,
@@ -90,7 +90,7 @@ export default async function HomePage() {
       )}
       <HomeSolutionsDuo
         id="products"
-        eyebrow="Products"
+        eyebrow="Our Solutions"
         title="Electrodes and Knitted Mesh"
         description="Woven and knitted mesh, made in-house."
         cards={leadCards}

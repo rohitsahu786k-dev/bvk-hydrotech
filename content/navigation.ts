@@ -4,6 +4,7 @@ import {
   Building2,
   CalendarDays,
   CircleHelp,
+  ClipboardList,
   Droplets,
   Factory,
   FileText,
@@ -38,10 +39,14 @@ export interface NavLink {
   href: string;
   description: string;
   icon: LucideIcon;
+  /** Shown only once a case study is published in WordPress. */
+  needsCaseStudies?: boolean;
 }
 
 export interface NavGroup {
   title: string;
+  /** Show the link names only, without the line under each. */
+  hideTaglines?: boolean;
   links: NavLink[];
 }
 
@@ -57,10 +62,24 @@ export interface NavFeature {
 export interface NavItem {
   key: string;
   label: string;
+  /** A logo shown beside the links of the open menu. */
+  logo?: { src: string; alt: string; width: number; height: number };
   /** One sentence under the menu title in the desktop panel. */
   blurb: string;
   groups: NavGroup[];
   feature: NavFeature;
+}
+
+/** The menu to show; Case Studies stays hidden until one is published. */
+export function visibleNavigation(hasCaseStudies: boolean): NavItem[] {
+  if (hasCaseStudies) return navigation;
+  return navigation.map((item) => ({
+    ...item,
+    groups: item.groups.map((group) => ({
+      ...group,
+      links: group.links.filter((link) => !link.needsCaseStudies),
+    })),
+  }));
 }
 
 export const navigation: NavItem[] = [
@@ -70,12 +89,12 @@ export const navigation: NavItem[] = [
     blurb: "Mesh and components for hydrogen and industry.",
     groups: [
       {
-        title: "By product",
+        title: "Our Solutions",
         links: [
           {
             label: "Electrode Solutions",
             href: "/woven-mesh-solutions",
-            tagline: "Controlled-aperture mesh",
+            tagline: "Precision woven mesh",
             spec: "Controlled aperture · filtration · electrode support",
             description: "A stable, repeatable opening for rated filtration and electrode support.",
             icon: Layers,
@@ -83,15 +102,15 @@ export const navigation: NavItem[] = [
           {
             label: "Elastic Element",
             href: "/knitted-mesh-solutions",
-            tagline: "Stacks, GDLs, elastic elements",
+            tagline: "Knitted mesh / GDL",
             spec: "Construction and geometry reviewed to drawing",
             description: "Single, double and multi-end knits for stacks, GDLs and elastic elements.",
             icon: Network,
           },
           {
-            label: "Catalytic Mesh",
-            href: "/catalyst-coated-electrodes",
-            tagline: "Coated woven electrodes",
+            label: "Coated Electrodes",
+            href: "/coated-electrodes",
+            tagline: "Specialty coating built to your stack",
             spec: "Woven substrates · catalytic coatings · application-specific design",
             description: "High-performance woven wire mesh electrodes with advanced catalytic coatings.",
             icon: FlaskConical,
@@ -100,6 +119,7 @@ export const navigation: NavItem[] = [
       },
       {
         title: "Applications",
+        hideTaglines: true,
         links: [
           {
             label: "Electrolyser Component Solutions",
@@ -183,7 +203,9 @@ export const navigation: NavItem[] = [
   },
   {
     key: "company",
-    label: "Company",
+    label: "About",
+    // Marketing will supply the official file; this is a copy of the one in the media library.
+    logo: { src: "/bvk-assets/group-logos/bvk-group-logo.png", alt: "BVK Group", width: 321, height: 168 },
     blurb: "A BVK Group company from Jaipur, weaving technical mesh since 1963.",
     groups: [
       {
@@ -206,20 +228,20 @@ export const navigation: NavItem[] = [
             icon: Globe2,
           },
           {
-            label: "Sustainability",
-            href: "/sustainability",
-            tagline: `${renewableEnergyShare} renewable energy`,
-            spec: `${renewableEnergyShare} renewable-energy consumption`,
-            description: renewableEnergyStatement,
-            icon: Leaf,
-          },
-          {
             label: "Fairs & Events",
             href: "/events",
             tagline: "Meet us at the next fair",
             spec: "Trade fairs · conferences · book an appointment",
             description: "Where BVK Hydrotech exhibits next, and how to book a time with our engineers.",
             icon: CalendarDays,
+          },
+          {
+            label: "Sustainability",
+            href: "/sustainability",
+            tagline: `${renewableEnergyShare} renewable energy`,
+            spec: `${renewableEnergyShare} renewable-energy consumption`,
+            description: renewableEnergyStatement,
+            icon: Leaf,
           },
         ],
       },
@@ -248,6 +270,15 @@ export const navigation: NavItem[] = [
             spec: "Brochures · certificates · compliance declarations",
             description: "Approved brochures and technical literature for vendor qualification.",
             icon: FileText,
+          },
+          {
+            label: "Case Studies",
+            href: "/case-studies",
+            tagline: "Data and specifications",
+            spec: "Application · specification · result",
+            description: "Data-driven, specification-based project studies.",
+            icon: ClipboardList,
+            needsCaseStudies: true,
           },
           {
             label: "Insights / Knowledge Center",

@@ -42,7 +42,7 @@ function EnquiryPanel({
   const [picked, setPicked] = useState<EnquiryMode | null>(null);
   const mode = picked ?? initialMode;
   const technical = mode === "technical";
-  const tabs: EnquiryMode[] = solution ? ["short", "technical", "general"] : ["technical", "general"];
+  const tabs: EnquiryMode[] = solution ? ["short", "general", "technical"] : ["general", "technical"];
 
   return (
     <div>

@@ -729,3 +729,9 @@ h2.process-title:not(.uppercase) {
   font-size: 0.8125rem;
   color: var(--color-grey-mid);
 }
+
+/* Room for the announcement bar before its script has measured it, so the
+   fixed header does not start underneath it. The script then takes over. */
+html:has([data-announcement-bar]) {
+  --announce-offset: 36px;
+}

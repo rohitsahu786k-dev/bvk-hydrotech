@@ -20,9 +20,11 @@ export default function AboutSection({ about }: { about: HomeData["about"] }) {
     <section className="section bg-surface">
       <div className="shell grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
-          <p className="eyebrow text-brand-deep">Who we are</p>
-          <h2 className="display-section mt-5 text-balance text-ink">{about.title}</h2>
-          <span aria-hidden className="rule-green mt-7 block" />
+          <h2 className="display-section text-balance text-ink">Who we are</h2>
+          <span aria-hidden className="rule-green mt-6 block" />
+          {about.title && (
+            <p className="pt-6 font-display text-lg leading-snug text-balance text-ink lg:text-xl">{about.title}</p>
+          )}
 
           <div className="mt-7 space-y-5">
             {paragraphs.map((paragraph) => (

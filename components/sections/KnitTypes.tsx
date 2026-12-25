@@ -9,7 +9,7 @@ import { navigation } from "@/content/navigation";
 const images: Record<string, string> = {
   "/woven-mesh-solutions": "/bvk-assets/woven-mesh/woven-roll.webp",
   "/knitted-mesh-solutions": productPhotos.knittedDetail,
-  "/catalyst-coated-electrodes": img.surfaceCoating,
+  "/coated-electrodes": img.surfaceCoating,
   "/electrolyser-solutions": "/bvk-assets/02-electrolyser-solutions.webp",
   "/fuel-cell-solutions": "/bvk-assets/03-fuel-cell-solutions.webp",
   "/filter-solutions": "/bvk-assets/filtration/hero.webp",
@@ -26,7 +26,7 @@ export default function KnitTypes() {
           tone="light"
           eyebrow="Technology"
           title="Explore mesh products and solutions"
-          description="Compare woven, knitted and catalytic mesh, along with components for electrolysers, fuel cells and industrial filtration."
+          description="Compare electrodes, elastic elements and coated electrodes, along with components for electrolysers, fuel cells and industrial filtration."
         />
 
         <div className="mt-14">

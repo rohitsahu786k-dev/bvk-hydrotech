@@ -10,7 +10,7 @@ import { renewableEnergyStatement } from "../site-facts";
 
 export const electrolyserSolutions: SolutionPageContent = {
   slug: "electrolyser-solutions",
-  breadcrumb: "Electrolyser Solutions",
+  breadcrumb: "Electrolyser Component Solutions",
   productGallery: {
     title: "Mesh component samples",
     intro: "Examples of circular and custom-cut mesh geometries. The component material and profile are confirmed against the application drawing.",
@@ -36,7 +36,7 @@ export const electrolyserSolutions: SolutionPageContent = {
   hero: {
     eyebrow: "Clean energy. Real impact.",
     title: "Electrolyser",
-    titleAccent: "Solutions",
+    titleAccent: "Component Solutions",
     subtitle:
       "High-performance mesh materials and precision components for efficient, reliable and scalable green hydrogen production.",
     features: [
@@ -326,7 +326,7 @@ export const electrolyserSolutions: SolutionPageContent = {
 
 export const fuelCellSolutions: SolutionPageContent = {
   slug: "fuel-cell-solutions",
-  breadcrumb: "Fuel Cell Solutions",
+  breadcrumb: "Fuel Cell Component Solutions",
   hero: {
     eyebrow: "Electrochemical power",
     title: "Fuel Cell",
@@ -543,17 +543,17 @@ export const fuelCellSolutions: SolutionPageContent = {
   tiles: [
     {
       image: { src: img.wovenMeshSurface, alt: "Precision woven mesh surface" },
-      title: "Woven Mesh Solutions",
+      title: "Electrode Solutions",
       href: "/woven-mesh-solutions",
     },
     {
       image: { src: img.knittedMacro, alt: "Illustration: Knitted mesh macro detail" },
-      title: "Knitted Mesh Solutions",
+      title: "Elastic Element",
       href: "/knitted-mesh-solutions",
     },
     {
       image: { src: img.electrolyserSplash, alt: "Illustration: Electrolyser stack in water" },
-      title: "Electrolyser Solutions",
+      title: "Electrolyser Component Solutions",
       href: "/electrolyser-solutions",
     },
   ],
@@ -565,8 +565,8 @@ export const fuelCellSolutions: SolutionPageContent = {
 };
 
 export const catalystCoatedElectrodes: SolutionPageContent = {
-  slug: "catalyst-coated-electrodes",
-  breadcrumb: "Catalytic Mesh",
+  slug: "coated-electrodes",
+  breadcrumb: "Coated Electrodes",
   productGallery: {
     title: "Mesh component geometries",
     intro: "These BVK mesh samples show circular and tabbed profiles. The coating, material and final dimensions of an electrode are specified separately for each project.",
@@ -591,8 +591,8 @@ export const catalystCoatedElectrodes: SolutionPageContent = {
   },
   hero: {
     eyebrow: "Electrode substrates and catalyst support",
-    title: "Catalytic",
-    titleAccent: "Mesh",
+    title: "Coated",
+    titleAccent: "Electrodes",
     subtitle:
       "Woven mesh substrates and application-specific catalyst-coated electrodes for electrolyser development. Match the mesh, coating and finished geometry to your cell design.",
     features: [
@@ -601,7 +601,7 @@ export const catalystCoatedElectrodes: SolutionPageContent = {
       { icon: "shield", title: "Application-Specific" },
       { icon: "wrench", title: "Custom Engineered" },
     ],
-    primary: { label: "Short Enquiry", href: "/contact?solution=catalyst-coated-electrodes#enquiry" },
+    primary: { label: "Short Enquiry", href: "/contact?solution=coated-electrodes#enquiry" },
     image: {
       src: img.wovenMeshSurface,
       alt: "Close-up of a precision woven metal mesh electrode substrate",
@@ -618,7 +618,7 @@ export const catalystCoatedElectrodes: SolutionPageContent = {
     title: "A woven substrate for",
     titleAccent: "catalytic performance",
     body: "The woven metal mesh provides the conductive structure. The catalytic layer is applied after weaving and selected for the intended reaction. BVK reviews the substrate, coating route and finished part together because changes in open area, thickness or contact geometry can affect how the electrode fits and operates in the cell.",
-    action: { label: "Start a Technical RFQ", href: "/contact?solution=catalyst-coated-electrodes#enquiry" },
+    action: { label: "Start a Technical RFQ", href: "/contact?solution=coated-electrodes#enquiry" },
     image: { src: img.surfaceCoating, alt: "Surface coating line at the BVK manufacturing plant" },
     badge: { title: "Coated after weaving", text: "One integrated development route" },
   },
@@ -678,8 +678,8 @@ export const catalystCoatedElectrodes: SolutionPageContent = {
     },
   ],
   tiles: [
-    { title: "Electrolyser Solutions", href: "/electrolyser-solutions", image: { src: img.electrolyserSplash, alt: "" } },
-    { title: "Woven Mesh Solutions", href: "/woven-mesh-solutions", image: { src: productPhotos.neoWeave, alt: "" } },
+    { title: "Electrolyser Component Solutions", href: "/electrolyser-solutions", image: { src: img.electrolyserSplash, alt: "" } },
+    { title: "Electrode Solutions", href: "/woven-mesh-solutions", image: { src: productPhotos.neoWeave, alt: "" } },
     { title: "Process & Treatments", href: "/process-treatments", image: { src: img.surfaceCoating, alt: "" } },
   ],
   cta: standardCta({
@@ -687,7 +687,7 @@ export const catalystCoatedElectrodes: SolutionPageContent = {
     body: "Send your drawing, duty conditions and sample requirements for an engineering review.",
     eyebrow: "Technical enquiry",
     primaryLabel: "Start a Technical RFQ",
-    primaryHref: "/contact?solution=catalyst-coated-electrodes#enquiry",
+    primaryHref: "/contact?solution=coated-electrodes#enquiry",
   }),
 };
 
@@ -889,12 +889,12 @@ export const precisionMeshSolutions: SolutionPageContent = {
   tiles: [
     {
       image: { src: "/bvk-assets/precision-mesh/03_precision_mesh_capability_surface_1920x1080.webp", alt: "Woven mesh surface detail" },
-      title: "Woven Mesh Solutions",
+      title: "Electrode Solutions",
       href: "/woven-mesh-solutions",
     },
     {
       image: { src: "/bvk-assets/precision-mesh/11_knitted_mesh_solutions_card_1200x800.webp", alt: "Illustration: Knitted mesh macro detail" },
-      title: "Knitted Mesh Solutions",
+      title: "Elastic Element",
       href: "/knitted-mesh-solutions",
     },
     {
@@ -912,7 +912,7 @@ export const precisionMeshSolutions: SolutionPageContent = {
 
 export const wovenMeshSolutions: SolutionPageContent = {
   slug: "woven-mesh-solutions",
-  breadcrumb: "Woven Mesh Solutions",
+  breadcrumb: "Electrode Solutions",
   productGallery: {
     title: "Woven mesh range",
     intro: "Compare BVK’s plain, twilled and multi-weave constructions. Aperture and material are selected for the application.",
@@ -944,8 +944,8 @@ export const wovenMeshSolutions: SolutionPageContent = {
     ],
   },
   hero: {
-    eyebrow: "Controlled apertures",
-    title: "Woven Mesh",
+    eyebrow: "Precision woven mesh",
+    title: "Electrode",
     titleAccent: "Solutions",
     subtitle:
       "Woven wire mesh with a stable, repeatable opening — for filtration with a stated rating, electrode support and components that must hold their geometry.",
@@ -1164,12 +1164,12 @@ export const wovenMeshSolutions: SolutionPageContent = {
   tiles: [
     {
       image: { src: img.knittedMacro, alt: "Illustration: Knitted mesh macro detail" },
-      title: "Knitted Mesh Solutions",
+      title: "Elastic Element",
       href: "/knitted-mesh-solutions",
     },
     {
       image: { src: "/bvk-assets/woven-mesh/woven-filter-discs.webp", alt: "Woven mesh filter discs with stainless steel rims" },
-      title: "Industrial Filtration",
+      title: "Filter Solutions",
       href: "/filter-solutions",
     },
     {
@@ -1187,7 +1187,7 @@ export const wovenMeshSolutions: SolutionPageContent = {
 
 export const knittedMeshSolutions: SolutionPageContent = {
   slug: "knitted-mesh-solutions",
-  breadcrumb: "Knitted Mesh Solutions",
+  breadcrumb: "Elastic Element",
   productGallery: {
     title: "Knitted mesh samples",
     intro: "A closer look at knitted mesh constructions and the form and finish of a large circular sample.",
@@ -1231,9 +1231,9 @@ export const knittedMeshSolutions: SolutionPageContent = {
     ],
   },
   hero: {
-    eyebrow: "Flexible. High-performance. Application-driven.",
-    title: "Knitted Mesh",
-    titleAccent: "Solutions",
+    eyebrow: "Knitted mesh / GDL",
+    title: "Elastic",
+    titleAccent: "Element",
     subtitle:
       "Single, double and multi-end knitted wire mesh in nickel, titanium, stainless steel and specialty alloys — engineered for electrolyser stacks, GDLs and elastic elements.",
     features: [
@@ -1452,17 +1452,17 @@ export const knittedMeshSolutions: SolutionPageContent = {
   tiles: [
     {
       image: { src: img.electrolyserSplash, alt: "Illustration: Electrolyser stack" },
-      title: "Electrolyser Solutions",
+      title: "Electrolyser Component Solutions",
       href: "/electrolyser-solutions",
     },
     {
       image: { src: img.fuelCellMesh, alt: "Fuel cell mesh components" },
-      title: "Fuel Cell Solutions",
+      title: "Fuel Cell Component Solutions",
       href: "/fuel-cell-solutions",
     },
     {
       image: { src: img.wovenMeshSurface, alt: "Woven mesh surface" },
-      title: "Woven Mesh Solutions",
+      title: "Electrode Solutions",
       href: "/woven-mesh-solutions",
     },
   ],

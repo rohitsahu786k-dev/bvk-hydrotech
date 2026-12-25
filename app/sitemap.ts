@@ -4,6 +4,7 @@ import { contentSlugs } from "@/content";
 import { noindexSlugs } from "@/content/seo";
 import { getCategories, getPosts, getPostsPage } from "@/lib/wordpress/blog";
 import { getEventsData } from "@/lib/wordpress/events";
+import { getCaseStudies } from "@/lib/wordpress/case-studies";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bvkhydrotech.com";
 
@@ -14,6 +15,7 @@ const PRIORITY: Record<string, number> = {
   "precision-mesh-solutions": 0.9,
   "knitted-mesh-solutions": 0.85,
   "woven-mesh-solutions": 0.85,
+  "coated-electrodes": 0.85,
   "filter-solutions": 0.85,
   "energy-clean-tech": 0.8,
   about: 0.8,
@@ -32,12 +34,13 @@ const PRIORITY: Record<string, number> = {
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [cmsPages, posts, firstPage, categories, events] = await Promise.all([
+  const [cmsPages, posts, firstPage, categories, events, caseStudies] = await Promise.all([
     getPageSlugs(),
     getPosts(100),
     getPostsPage(1),
     getCategories(),
     getEventsData(),
+    getCaseStudies(),
   ]);
   const modified = new Map(cmsPages.map((p) => [p.slug, p.modified]));
 
@@ -89,6 +92,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(post.modified),
       changeFrequency: "monthly" as const,
       priority: 0.5,
+    })),
+    ...(caseStudies.length > 0 ? ["", ...caseStudies.map((study) => `/${study.slug}`)] : []).map((path) => ({
+      url: `${siteUrl}/case-studies${path}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
     ...slugs.map((slug) => {
       const last = modified.get(slug);

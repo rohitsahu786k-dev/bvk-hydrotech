@@ -13,7 +13,7 @@ const IMG = "/bvk-assets/fuel-cell";
 
 export const fuelCell = {
   hero: {
-    eyebrow: "Fuel Cell Solutions",
+    eyebrow: "Fuel Cell Component Solutions",
     title: "Mesh Solutions for",
     titleAccent: "Fuel Cell Systems",
     lead: "Precision-engineered woven and knitted metal mesh solutions designed to support efficient flow, current collection, component stability and reliable fuel-cell performance.",
@@ -452,14 +452,14 @@ export const fuelCell = {
     title: "Explore other mesh solutions",
     items: [
       {
-        title: "Electrolyser Solutions",
+        title: "Electrolyser Component Solutions",
         text: "Precision woven and knitted mesh solutions developed for hydrogen and electrolyser applications.",
-        cta: "Explore Electrolyser Solutions",
+        cta: "Explore Electrolyser Component Solutions",
         href: "/electrolyser-solutions",
         image: "/bvk-assets/02-electrolyser-solutions.webp",
       },
       {
-        title: "Industrial Filtration Solutions",
+        title: "Filter Solutions",
         text: "Engineered metal mesh for industrial liquid and gas filtration requirements.",
         cta: "Explore Filtration Solutions",
         href: "/filter-solutions",

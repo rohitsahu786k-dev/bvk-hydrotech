@@ -6,17 +6,22 @@ import LinkedInIcon from "@/components/ui/LinkedInIcon";
 import type { MenuLink, SiteSettings } from "@/lib/wordpress/home";
 
 const LOGO = "/media/BVK-Hydrotech-White-Logo.png";
+/** Marketing will supply the official file; shown in white by the class below. */
+const GROUP_LOGO = "/bvk-assets/group-logos/bvk-group-logo.png";
 const FOOTER_ADDRESS = "BVK Hydrotech India Pvt. Ltd., 52–53 Industrial Area, Jhotwara, Jaipur 302012, India";
 
-const fallbackSolutions: MenuLink[] = [
-  { label: "Electrolyser Solutions", url: "/electrolyser-solutions" },
-  { label: "Fuel Cell Solutions", url: "/fuel-cell-solutions" },
-  { label: "Filter Solutions", url: "/filter-solutions" },
-  { label: "Woven Mesh Solutions", url: "/woven-mesh-solutions" },
-  { label: "Knitted Mesh Solutions", url: "/knitted-mesh-solutions" },
-  { label: "Catalytic Mesh", url: "/catalyst-coated-electrodes" },
+/** Same names and order as the "Our Solutions" menu in content/navigation.ts. */
+const productLinks: MenuLink[] = [
+  { label: "Electrode Solutions", url: "/woven-mesh-solutions" },
+  { label: "Elastic Element", url: "/knitted-mesh-solutions" },
+  { label: "Coated Electrodes", url: "/coated-electrodes" },
 ];
-const approvedSolutionUrls = new Set(fallbackSolutions.map((link) => link.url));
+const applicationLinks: MenuLink[] = [
+  { label: "Electrolyser Component Solutions", url: "/electrolyser-solutions" },
+  { label: "Fuel Cell Component Solutions", url: "/fuel-cell-solutions" },
+  { label: "Filter Solutions", url: "/filter-solutions" },
+];
+const caseStudiesLink: MenuLink = { label: "Case Studies", url: "/case-studies" };
 
 const fallbackCompany: MenuLink[] = [
   { label: "About BVK Hydrotech", url: "/about" },
@@ -46,6 +51,7 @@ const fallbackLegal: MenuLink[] = [
 interface FooterProps {
   menus: { footer1: MenuLink[]; footer2: MenuLink[]; footer3: MenuLink[]; legal: MenuLink[] };
   settings: SiteSettings;
+  hasCaseStudies?: boolean;
 }
 
 function uniqueLinks(primary: MenuLink[], fallback: MenuLink[]) {
@@ -79,13 +85,13 @@ function Column({ title, links }: { title: string; links: MenuLink[] }) {
   );
 }
 
-export default function Footer({ menus, settings }: FooterProps) {
+export default function Footer({ menus, settings, hasCaseStudies = false }: FooterProps) {
   const year = new Date().getFullYear();
-  const solutions = uniqueLinks(fallbackSolutions, menus.footer1).filter((link) =>
-    approvedSolutionUrls.has(link.url),
-  );
   const company = uniqueLinks(menus.footer2, fallbackCompany);
-  const resources = uniqueLinks(menus.footer3, fallbackResources);
+  const resources = uniqueLinks(
+    menus.footer3,
+    hasCaseStudies ? [caseStudiesLink, ...fallbackResources] : fallbackResources,
+  ).filter((link) => hasCaseStudies || !link.url.endsWith(caseStudiesLink.url));
   const legal = menus.legal.length > 0 ? menus.legal : fallbackLegal;
 
   return (
@@ -103,9 +109,13 @@ export default function Footer({ menus, settings }: FooterProps) {
       />
 
       <footer className="on-ink bg-ink text-on-dark">
-        <div className="shell grid gap-8 py-8 lg:grid-cols-[1.3fr_repeat(3,1fr)_1.3fr] lg:gap-10">
+        <div className="shell grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_repeat(4,1fr)_1.3fr] xl:gap-8">
           <div>
-            <Image src={LOGO} alt="BVK Hydrotech" width={64} height={32} className="h-8 w-auto" />
+            <div className="flex items-center gap-4">
+              <Image src={LOGO} alt="BVK Hydrotech" width={64} height={32} className="h-8 w-auto" />
+              <span aria-hidden className="h-8 w-px bg-ink-line" />
+              <Image src={GROUP_LOGO} alt="BVK Group" width={61} height={32} className="h-8 w-auto brightness-0 invert" />
+            </div>
             <p className="max-w-xs pt-3 text-[0.8125rem] leading-snug text-on-dark-muted">
               BVK Hydrotech India Pvt. Ltd., a BVK Group company.
             </p>
@@ -122,7 +132,8 @@ export default function Footer({ menus, settings }: FooterProps) {
             )}
           </div>
 
-          <Column title="Solutions" links={solutions} />
+          <Column title="Our Solutions" links={productLinks} />
+          <Column title="Applications" links={applicationLinks} />
           <Column title="Company" links={company} />
           <Column title="Resources" links={resources} />
 

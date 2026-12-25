@@ -16,10 +16,9 @@ interface HomeSolutionsDuoProps {
 }
 
 /**
- * Two cards in one row; in each, the copy is on a white half that fades into
- * the picture. On small screens the copy moves under the picture instead.
- * Used for the lead section (Electrodes and Knitted Mesh) and the
- * Applications section on the home page.
+ * Three cards in one row, picture above the copy, with the buttons lined up
+ * along the bottom. Used for the Our Solutions and Applications sections on
+ * the home page.
  */
 export default function HomeSolutionsDuo({ id, eyebrow, title, description, action, cards }: HomeSolutionsDuoProps) {
   return (
@@ -33,23 +32,23 @@ export default function HomeSolutionsDuo({ id, eyebrow, title, description, acti
           action={action}
         />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {cards.map((card) => (
             <article
               key={card.title}
               className="group flex flex-col overflow-hidden rounded-lg border border-hairline bg-surface transition-colors duration-300 hover:border-brand-deep/40"
             >
-              <div className="relative h-72 w-full overflow-hidden sm:h-80 lg:h-[26rem]">
+              <div className="relative h-64 w-full overflow-hidden sm:h-80 lg:h-64 xl:h-72">
                 <Image
                   src={card.image}
                   alt={card.title}
                   fill
-                  sizes="(min-width: 1024px) 46vw, 100vw"
+                  sizes="(min-width: 1024px) 31vw, 100vw"
                   className="object-cover object-[60%_50%] transition-transform duration-[1400ms] ease-out group-hover:scale-105"
                 />
               </div>
 
-              <div className="p-8">
+              <div className="flex flex-1 flex-col items-start p-6 xl:p-8">
                 <p className="eyebrow text-brand-deep">{card.eyebrow}</p>
                 <h3 className="pt-3 font-display text-2xl leading-tight text-ink">
                   {card.title}
@@ -57,7 +56,7 @@ export default function HomeSolutionsDuo({ id, eyebrow, title, description, acti
                 <p className="pt-2 text-sm leading-relaxed text-grey">{card.text}</p>
 
                 {card.points.length > 0 && (
-                <ul className="mt-5 divide-y divide-hairline">
+                <ul className="mt-5 w-full divide-y divide-hairline">
                   {card.points.map((point) => {
                     const Icon = getIcon(point.icon);
                     return (
@@ -72,10 +71,12 @@ export default function HomeSolutionsDuo({ id, eyebrow, title, description, acti
                 </ul>
                 )}
 
-                <Link href={card.href} className="btn btn-green mt-6 w-fit whitespace-nowrap">
-                  {card.cta}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                <div className="mt-auto pt-6">
+                  <Link href={card.href} className="btn btn-green w-fit">
+                    {card.cta}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
             </article>
           ))}

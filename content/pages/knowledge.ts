@@ -328,12 +328,12 @@ export const insights: SolutionPageContent = {
   tiles: [
     {
       image: { src: img.wovenMeshSurface, alt: "Woven mesh" },
-      title: "Woven Mesh Solutions",
+      title: "Electrode Solutions",
       href: "/woven-mesh-solutions",
     },
     {
       image: { src: img.knittedMacro, alt: "Illustration: Knitted mesh" },
-      title: "Knitted Mesh Solutions",
+      title: "Elastic Element",
       href: "/knitted-mesh-solutions",
     },
     {

@@ -7,6 +7,7 @@
  */
 
 import type { IconName } from "@/lib/content/icons";
+import { img } from "./assets";
 
 export interface DuoCard {
   eyebrow: string;
@@ -19,13 +20,13 @@ export interface DuoCard {
 }
 
 /**
- * Lead section, first after the hero: the two product families.
- * No spec values on these cards.
+ * First section after the hero. Same three names and order as the
+ * "Our Solutions" column in content/navigation.ts and the footer.
  */
 export const leadCards: DuoCard[] = [
   {
-    eyebrow: "Electrodes",
-    title: "Electrodes",
+    eyebrow: "Precision woven mesh",
+    title: "Electrode Solutions",
     text: "Precision woven mesh for alkaline and AEM electrolyser stacks.",
     points: [],
     href: "/woven-mesh-solutions",
@@ -33,20 +34,26 @@ export const leadCards: DuoCard[] = [
     image: "/bvk-assets/woven-mesh/woven-roll.webp",
   },
   {
-    eyebrow: "Knitted Mesh",
-    title: "Knitted Mesh",
+    eyebrow: "Knitted mesh / GDL",
+    title: "Elastic Element",
     text: "Knitted mesh as elastic elements and GDL, formed from interlocking loops.",
     points: [],
     href: "/knitted-mesh-solutions",
     cta: "Explore elastic elements",
     image: "/bvk-assets/knitted-mesh/02_Knitted_Wire_Mesh_Industrial_Closeup.webp",
   },
+  {
+    eyebrow: "Specialty coating",
+    title: "Coated Electrodes",
+    text: "Woven mesh substrates with specialty coating built to your stack.",
+    points: [],
+    href: "/coated-electrodes",
+    cta: "Explore coated electrodes",
+    image: img.surfaceCoating,
+  },
 ];
 
-/**
- * Applications section. Fuel Cell Component Solutions is left out until the
- * Product Manager confirms its scope.
- */
+/** Same three names and order as the "Applications" column in the menu. */
 export const applicationCards: DuoCard[] = [
   {
     eyebrow: "Electrolysers",
@@ -63,10 +70,29 @@ export const applicationCards: DuoCard[] = [
     image: "/bvk-assets/02-electrolyser-solutions.webp",
   },
   {
+    eyebrow: "Fuel cells",
+    title: "Fuel Cell Component Solutions",
+    text: "Woven and knitted mesh reviewed for gas diffusion, current collection and electrode support.",
+    points: [
+      { text: "Gas diffusion layers (GDL)", icon: "layers" },
+      { text: "Current collection and distribution", icon: "network" },
+      { text: "Electrode supports", icon: "shield" },
+      { text: "Resistance to deformation under stack load", icon: "settings" },
+    ],
+    href: "/fuel-cell-solutions",
+    cta: "Explore fuel cells",
+    image: "/bvk-assets/03-fuel-cell-solutions.webp",
+  },
+  {
     eyebrow: "Filters",
     title: "Filter Solutions",
-    text: "Filters for hydrogen purification.",
-    points: [],
+    text: "Woven-mesh filters for hydrogen purification and approved industrial applications.",
+    points: [
+      { text: "Consistent and reliable separation", icon: "filter" },
+      { text: "SS, nickel, titanium and custom alloys", icon: "layers" },
+      { text: "Sheets, rolls, discs, tubes and components", icon: "ruler" },
+      { text: "Support from selection to final production", icon: "headset" },
+    ],
     href: "/filter-solutions",
     cta: "Explore filter solutions",
     image: "/bvk-assets/filtration/metal-mesh-filter-element-flanged-housing.webp",
@@ -150,7 +176,7 @@ export const applicationItems: ApplicationItem[] = [
     href: "/fuel-cell-solutions",
   },
   {
-    title: "Industrial Filtration",
+    title: "Filter Solutions",
     text: "Filtration and separation mesh across process industries.",
     href: "/filter-solutions",
   },

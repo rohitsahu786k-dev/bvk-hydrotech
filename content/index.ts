@@ -67,7 +67,7 @@ export function getPageContent(slug: string): SolutionPageContent | null {
 export const solutionSlugs = [
   "electrolyser-solutions",
   "fuel-cell-solutions",
-  "catalyst-coated-electrodes",
+  "coated-electrodes",
   "precision-mesh-solutions",
   "woven-mesh-solutions",
   "knitted-mesh-solutions",
