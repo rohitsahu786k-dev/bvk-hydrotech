@@ -225,7 +225,7 @@ export default function Header() {
 
           <div className="flex items-center gap-3">
             <Link href="/contact" className="btn btn-green hidden !px-5 !py-3 sm:inline-flex">
-              Request RFQ
+              Talk to Expert
               <ArrowUpRight aria-hidden className="h-4 w-4" />
             </Link>
 
@@ -376,7 +376,7 @@ export default function Header() {
                       <span className="text-[0.6875rem] text-grey">{navStandards}</span>
                     </div>
                     <Link
-                      href="/contact"
+                      href="/contact?stage=rfq#enquiry"
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-deep transition-colors hover:text-brand-dim"
                     >
                       Request a technical RFQ
@@ -463,7 +463,7 @@ export default function Header() {
             Contact
           </Link>
           <Link href="/contact" onClick={closeMobile} className="btn btn-green mt-6">
-            Request RFQ
+            Talk to Expert
             <ArrowUpRight aria-hidden className="h-4 w-4" />
           </Link>
         </nav>

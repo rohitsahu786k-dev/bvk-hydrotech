@@ -14,8 +14,8 @@ const TAB_LABELS = {
 /**
  * The public enquiry form.
  *
- * Technical RFQ is the primary public form; visitors can switch to a shorter
- * general enquiry when their request is not yet specification-ready.
+ * General Enquiry opens by default. Links that promise a technical RFQ use
+ * /contact?stage=rfq to open that form directly.
  */
 export default function EnquiryTabs() {
   return (
@@ -28,12 +28,12 @@ export default function EnquiryTabs() {
 function FromUrl() {
   const search = useSearchParams();
   const solution = getSolutionEnquiry(search.get("solution"));
-  const initialMode = solution ? "short" : search.get("stage") === "general" ? "general" : "technical";
+  const initialMode = solution ? "short" : search.get("stage") === "rfq" ? "technical" : "general";
   return <EnquiryPanel key={solution?.sourcePath ?? initialMode} initialMode={initialMode} solution={solution} />;
 }
 
 function EnquiryPanel({
-  initialMode = "technical",
+  initialMode = "general",
   solution,
 }: {
   initialMode?: EnquiryMode;
