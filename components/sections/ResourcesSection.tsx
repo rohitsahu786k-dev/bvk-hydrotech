@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Download, FileText } from "lucide-react";
 import type { DownloadItem } from "@/lib/wordpress/home";
-import GatedDownload from "@/components/downloads/GatedDownload";
+import GetByEmail from "@/components/forms/GetByEmail";
+import { isPdf } from "@/lib/downloads/isDownloadable";
 import { productPhotos } from "@/content/assets";
 import SectionHeading from "./SectionHeading";
 
@@ -81,7 +82,7 @@ export default function ResourcesSection({ downloads }: { downloads: DownloadIte
 
                   <span className="mt-auto flex items-center gap-2 pt-7 text-[0.8125rem] font-semibold text-brand-deep">
                     <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                    Download PDF
+                    {!external ? "See all resources" : isPdf(href) ? "Get it on your email" : "Download"}
                   </span>
                 </div>
               </>
@@ -90,9 +91,9 @@ export default function ResourcesSection({ downloads }: { downloads: DownloadIte
             return (
               <li key={item.slug} className="min-w-0">
                 {external ? (
-                  <GatedDownload href={href} documentTitle={title} className={cardClassName}>
+                  <GetByEmail file={href} title={title} className={cardClassName}>
                     {card}
-                  </GatedDownload>
+                  </GetByEmail>
                 ) : (
                   <Link href={href} className={cardClassName}>
                     {card}

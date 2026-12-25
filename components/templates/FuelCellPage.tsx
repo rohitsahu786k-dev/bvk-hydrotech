@@ -6,8 +6,9 @@ import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Check, Download } from "lucide-react";
 import { getIcon } from "@/lib/content/icons";
 import CtaBand from "@/components/sections/CtaBand";
+import GetByEmail from "@/components/forms/GetByEmail";
 import InnerHeroImage from "@/components/sections/InnerHeroImage";
-import GatedDownload from "@/components/downloads/GatedDownload";
+import { isPdf } from "@/lib/downloads/isDownloadable";
 import { fuelCell as c } from "@/content/fuel-cell";
 
 const SHOW_PUBLIC_SPEC_TABLES = false;
@@ -66,10 +67,10 @@ export function Cta({
   } w-fit`;
   const glyph = external ? <Download aria-hidden className="h-4 w-4" /> : <ArrowRight aria-hidden className="h-4 w-4" />;
   return external ? (
-    <GatedDownload href={href} documentTitle={typeof children === "string" ? children : undefined} className={cls}>
-      {children}
+    <GetByEmail file={href} className={cls}>
+      {isPdf(href) ? "Get it on your email" : children}
       {glyph}
-    </GatedDownload>
+    </GetByEmail>
   ) : (
     <Link href={href} className={cls}>
       {children}
@@ -385,13 +386,13 @@ export default function FuelCellPage() {
             {c.downloads.items.map((item) => (
               <li key={item.title}>
                 {item.external ? (
-                  <GatedDownload
-                    href={item.href}
-                    documentTitle={item.title}
-                    className={`flex h-full flex-col gap-3 rounded-lg border border-hairline bg-surface p-6 ${cardHover}`}
+                  <GetByEmail
+                    file={item.href}
+                    title={item.title}
+                    className={`flex h-full w-full flex-col gap-3 rounded-lg border border-hairline bg-surface p-6 text-left ${cardHover}`}
                   >
-                    <DownloadCard item={item} />
-                  </GatedDownload>
+                    <DownloadCard item={{ ...item, label: isPdf(item.href) ? "Get it on your email" : item.label }} />
+                  </GetByEmail>
                 ) : (
                   <Link
                     href={item.href}

@@ -66,43 +66,14 @@ export interface NavItem {
 export const navigation: NavItem[] = [
   {
     key: "solutions",
-    label: "Solutions",
+    label: "Our Solutions",
     blurb: "Mesh and components for hydrogen and industry.",
     groups: [
       {
-        title: "Applications",
+        title: "By product",
         links: [
           {
-            label: "Electrolyser Solutions",
-            href: "/electrolyser-solutions",
-            tagline: "Mesh for green hydrogen",
-            spec: "Metal mesh · electrode substrates · alkaline + PEM",
-            description: "Mesh materials and precision components for hydrogen production.",
-            icon: Droplets,
-          },
-          {
-            label: "Fuel Cell Solutions",
-            href: "/fuel-cell-solutions",
-            tagline: "Application-reviewed components",
-            spec: "Gas diffusion · current collection · electrode support",
-            description: "Mesh components reviewed against the fuel-cell architecture and operating duty.",
-            icon: Zap,
-          },
-          {
-            label: "Filter Solutions",
-            href: "/filter-solutions",
-            tagline: "Hydrogen purification filters",
-            spec: "Woven mesh · purification · custom filter components",
-            description: "Woven-mesh filters for hydrogen purification and approved industrial applications.",
-            icon: Filter,
-          },
-        ],
-      },
-      {
-        title: "Mesh products",
-        links: [
-          {
-            label: "Woven Mesh",
+            label: "Electrode Solutions",
             href: "/woven-mesh-solutions",
             tagline: "Controlled-aperture mesh",
             spec: "Controlled aperture · filtration · electrode support",
@@ -110,7 +81,7 @@ export const navigation: NavItem[] = [
             icon: Layers,
           },
           {
-            label: "Knitted Mesh",
+            label: "Elastic Element",
             href: "/knitted-mesh-solutions",
             tagline: "Stacks, GDLs, elastic elements",
             spec: "Construction and geometry reviewed to drawing",
@@ -124,6 +95,35 @@ export const navigation: NavItem[] = [
             spec: "Woven substrates · catalytic coatings · application-specific design",
             description: "High-performance woven wire mesh electrodes with advanced catalytic coatings.",
             icon: FlaskConical,
+          },
+        ],
+      },
+      {
+        title: "Applications",
+        links: [
+          {
+            label: "Electrolyser Component Solutions",
+            href: "/electrolyser-solutions",
+            tagline: "Mesh for green hydrogen",
+            spec: "Metal mesh · electrode substrates · alkaline",
+            description: "Mesh materials and precision components for hydrogen production.",
+            icon: Droplets,
+          },
+          {
+            label: "Fuel Cell Component Solutions",
+            href: "/fuel-cell-solutions",
+            tagline: "Application-reviewed components",
+            spec: "Gas diffusion · current collection · electrode support",
+            description: "Mesh components reviewed against the fuel-cell architecture and operating duty.",
+            icon: Zap,
+          },
+          {
+            label: "Filter Solutions",
+            href: "/filter-solutions",
+            tagline: "Hydrogen purification filters",
+            spec: "Woven mesh · purification · custom filter components",
+            description: "Woven-mesh filters for hydrogen purification and approved industrial applications.",
+            icon: Filter,
           },
         ],
       },

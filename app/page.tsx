@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getHomeData } from "@/lib/wordpress/home";
 import HeroCarousel from "@/components/sections/HeroCarousel";
 import HeroBannerCarousel from "@/components/sections/HeroBannerCarousel";
 import { getHomeBanners } from "@/lib/wordpress/home-banners";
 import StatsBand from "@/components/sections/StatsBand";
 import HomeSolutionsDuo from "@/components/sections/HomeSolutionsDuo";
+import { applicationCards, leadCards } from "@/content/home";
 import HomeMaterials from "@/components/sections/HomeMaterials";
 import HomeProcess from "@/components/sections/HomeProcess";
 import HomeRnd from "@/components/sections/HomeRnd";
@@ -86,8 +88,26 @@ export default async function HomePage() {
       ) : (
         <HeroCarousel slides={approvedSlides} />
       )}
+      <HomeSolutionsDuo
+        id="products"
+        eyebrow="Products"
+        title="Electrodes and Knitted Mesh"
+        description="Woven and knitted mesh, made in-house."
+        cards={leadCards}
+      />
       <StatsBand stats={APPROVED_HOME_STATS} />
-      <HomeSolutionsDuo />
+      <HomeSolutionsDuo
+        id="solutions"
+        eyebrow="Applications"
+        title="Built around the stack, not a catalogue"
+        description="Every enquiry starts with cell chemistry, target porosity and the geometry you need to fill. We answer with a material recommendation and a mesh design proposal."
+        action={
+          <Link href="/contact" className="btn btn-outline-dark">
+            Start a technical enquiry
+          </Link>
+        }
+        cards={applicationCards}
+      />
       <AboutSection about={{ ...HYDROTECH_ABOUT, image: data.about.image }} />
       <KnitTypes />
       <HomeMaterials />

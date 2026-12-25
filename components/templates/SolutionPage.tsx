@@ -7,8 +7,9 @@ import type { LinkAction, SolutionPageContent } from "@/lib/content/types";
 import CtaBand from "@/components/sections/CtaBand";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import SustainabilitySection from "@/components/sections/SustainabilitySection";
+import GetByEmail from "@/components/forms/GetByEmail";
 import LabelledImage from "@/components/ui/LabelledImage";
-import GatedDownload from "@/components/downloads/GatedDownload";
+import { isPdf } from "@/lib/downloads/isDownloadable";
 import styles from "./SolutionPage.module.css";
 
 // Detailed specifications are shared only through gated, approved documents.
@@ -44,9 +45,9 @@ function Action({ action, variant }: { action: LinkAction; variant: "solid" | "o
 
   if (action.external) {
     return (
-      <GatedDownload href={action.href} documentTitle={action.label} className={className}>
-        {action.label} {glyph}
-      </GatedDownload>
+      <GetByEmail file={action.href} className={className}>
+        {isPdf(action.href) ? "Get it on your email" : action.label} {glyph}
+      </GetByEmail>
     );
   }
 

@@ -83,12 +83,8 @@ export default async function ContactPage() {
     getCertifications(),
   ]);
 
-  // The two addresses differ across BVK collateral, so they are shown as
-  // separate, labelled units rather than as one "correct" address.
-  const units = [
-    { label: "Unit 1", note: "Plant", address: settings.address },
-    { label: "Unit 2", note: undefined, address: settings.factoryAddress },
-  ].filter((unit) => unit.address);
+  // One address is shown: the Plot 53 factory address from Site Settings.
+  const units = [{ label: "Address", address: settings.factoryAddress }].filter((unit) => unit.address);
 
   const tel = (value: string) => `tel:${value.replace(/\s/g, "")}`;
 
@@ -141,10 +137,7 @@ export default async function ContactPage() {
                     <MapPin aria-hidden className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="font-display text-base text-ink">
-                      Manufacturing {unit.label}
-                      {unit.note ? ` (${unit.note})` : ""}
-                    </p>
+                    <p className="font-display text-base text-ink">{unit.label}</p>
                     <p className="whitespace-pre-line pt-1 text-grey">{unit.address}</p>
                   </div>
                 </li>
@@ -268,10 +261,7 @@ export default async function ContactPage() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <p className="font-display text-base text-ink">
-                      {unit.label}
-                      {unit.note ? ` (${unit.note})` : ""}
-                    </p>
+                    <p className="font-display text-base text-ink">{unit.label}</p>
                     <p className="whitespace-pre-line pt-1 text-grey">{unit.address}</p>
                     <a
                       href={MAPS_URL}

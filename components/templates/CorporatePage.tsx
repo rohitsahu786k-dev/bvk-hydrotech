@@ -6,10 +6,11 @@ import type { LinkAction, SolutionPageContent } from "@/lib/content/types";
 import CtaBand from "@/components/sections/CtaBand";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import SustainabilitySection from "@/components/sections/SustainabilitySection";
+import GetByEmail from "@/components/forms/GetByEmail";
 import GroupCompanies from "@/components/sections/GroupCompanies";
 import LeadershipTeam from "@/components/sections/LeadershipTeam";
 import InnerHeroImage from "@/components/sections/InnerHeroImage";
-import GatedDownload from "@/components/downloads/GatedDownload";
+import { isPdf } from "@/lib/downloads/isDownloadable";
 import styles from "./CorporatePage.module.css";
 
 // Detailed specifications are shared only through gated, approved documents.
@@ -38,10 +39,10 @@ function Action({ action, variant }: { action: LinkAction; variant: "green" | "o
 
   if (action.external) {
     return (
-      <GatedDownload href={action.href} documentTitle={action.label} className={className}>
-        {action.label}
+      <GetByEmail file={action.href} className={className}>
+        {isPdf(action.href) ? "Get it on your email" : action.label}
         {glyph}
-      </GatedDownload>
+      </GetByEmail>
     );
   }
   return (
@@ -202,14 +203,18 @@ export default function CorporatePage({ content }: { content: SolutionPageConten
             <ul className={styles.downloadGrid}>
               {content.downloads.items.map((item) => (
                 <li key={item.href}>
-                  <GatedDownload href={item.href} documentTitle={item.title} className={styles.downloadCard}>
+                  <GetByEmail
+                    file={item.href}
+                    title={item.title}
+                    className={`${styles.downloadCard} w-full text-left`}
+                  >
                     <span className={styles.downloadFormat}>{item.format}</span>
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>
                     <span className={styles.downloadAction}>
-                      Download <Download aria-hidden className="h-4 w-4" />
+                      Get it on your email <Download aria-hidden className="h-4 w-4" />
                     </span>
-                  </GatedDownload>
+                  </GetByEmail>
                 </li>
               ))}
             </ul>
